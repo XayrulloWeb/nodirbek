@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'Aqlli Xona Monitori',
-        short_name: 'AqlliXona',
-        description: 'ESP32 asosidagi IoT monitoring',
+        name: 'Smart Room Monitor',
+        short_name: 'SmartRoom',
+        description: 'ESP32-based IoT monitoring',
         theme_color: '#1a1a2e',
         background_color: '#1a1a2e',
         display: 'standalone',
