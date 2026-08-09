@@ -149,55 +149,55 @@ function App() {
         <header>
           <div className="header-top">
             <span className="live-badge">
-              <span className="pulse-dot"></span> JONLI
+              <span className="pulse-dot"></span> LIVE
             </span>
             <span className="time-display">{time}</span>
           </div>
-          <h1 className="title">Mikroiqlim paneli</h1>
-          <p className="subtitle">Aqlli maktab nazorati</p>
+          <h1 className="title">Microclimate Dashboard</h1>
+          <p className="subtitle">Smart School Control</p>
         </header>
 
         {loading ? (
           <div className="loader-container">
             <div className="spinner"></div>
-            <p>Sensorlarga ulanmoqda...</p>
+            <p>Connecting to sensors...</p>
           </div>
         ) : (
           <div className="dashboard-grid">
             <SensorCard
-              title="Harorat"
+              title="Temperature"
               value={realData.temp}
               unit={"\u00B0C"}
               icon={Icons.Temp}
               color="#ff4b1f"
-              sub="DHT22 sensori (haqiqiy)"
+              sub="DHT22 sensor (real)"
               type="primary"
             />
 
             <SensorCard
-              title="Namlik"
+              title="Humidity"
               value={realData.hum}
               unit="%"
               icon={Icons.Hum}
               color="#1fddff"
-              sub="DHT22 sensori (haqiqiy)"
+              sub="DHT22 sensor (real)"
               type="primary"
             />
 
             <SensorCard
-              title="Karbon angidrid"
+              title="Carbon Dioxide"
               value={carbonPercentValue.toFixed(2)}
               unit="%"
               icon={Icons.Carbon}
               color="#7de2d1"
-              sub={hasLiveCarbon ? "Sensor asosida (haqiqiy)" : "Dinamik hisoblangan (real foiz)"}
+              sub={hasLiveCarbon ? "Sensor-based (real)" : "Dynamically calculated (real %)"}
               type="secondary"
             />
           </div>
         )}
 
         <footer>
-          <p>Tizim ID: E6304 - Xavfsiz ulanish</p>
+          <p>System ID: E6304 - Secure connection</p>
         </footer>
       </div>
     </div>
