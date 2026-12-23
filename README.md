@@ -1,70 +1,55 @@
-# Getting Started with Create React App
+# Microclimate Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> A compact React dashboard for visualizing temperature, humidity, and CO₂ readings.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-UI-149ECA?logo=react&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-Realtime_Database-FFCA28?logo=firebase&logoColor=black)
 
-In the project directory, you can run:
+## Overview
 
-### `npm start`
+The dashboard subscribes to Firebase Realtime Database data and presents environmental values as individual sensor cards. Its interface also includes a live clock, unit labels and loading states.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Feature | Description |
+| --- | --- |
+| Temperature and humidity | Displays values received from the data source |
+| CO₂ display | Normalizes available sensor input and animates the displayed value |
+| Demonstration fallback | Generates illustrative values when CO₂ data is unavailable; these are not measurements |
+| Realtime refresh | A Firebase subscription updates the display without reloading the page |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The fallback and smoothing are UI demonstration logic. The application is not a calibrated air-quality instrument or an emergency alarm.
 
-### `npm test`
+## Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- React and Create React App (`react-scripts`)
+- Firebase Realtime Database
+- CSS and inline SVG icons
+- React Testing Library
 
-### `npm run build`
+## Project layout
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```text
+src/
+  App.js        Dashboard, data subscription and sensor cards
+  App.css       Dashboard layout and visual styling
+  App.test.js   Rendering test
+  index.js      Application entry point
+public/         Browser icons and app metadata
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Prerequisites: Node.js and npm. Use an isolated Firebase project with synthetic sample readings. Review the existing Firebase configuration in `src/App.js` and point it to your authorized test database before starting the app.
 
-### `npm run eject`
+```bash
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Open the development URL printed in the terminal.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm test` | Run the configured UI test runner |
+| `npm run build` | Generate the static production build |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Use local or mocked data for tests. Database access rules and sensor calibration belong to the data-source configuration and are separate from this frontend.
